@@ -28,7 +28,7 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFound />, handle: { title: 'Page Not Found' } },
     ],
   },
-])
+], { basename: import.meta.env.BASE_URL })
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

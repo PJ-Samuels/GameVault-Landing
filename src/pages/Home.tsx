@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import StoreButtons from '../components/StoreButtons'
-import { DEMO_PLAYBACK_RATE, DOWNLOAD_ANCHOR } from '../config'
+import { DEMO_PLAYBACK_RATE, DOWNLOAD_ANCHOR, asset } from '../config'
 
 const ROADMAP = [
   {
@@ -44,8 +44,8 @@ function DemoVideo() {
   return (
     <video
       ref={ref}
-      src="/media/app-demo.mp4"
-      poster="/media/app-demo-poster.jpg"
+      src={asset('/media/app-demo.mp4')}
+      poster={asset('/media/app-demo-poster.jpg')}
       autoPlay
       muted
       loop
@@ -76,8 +76,8 @@ export default function Home() {
       <section className="story">
         <div className="story-bg" aria-hidden="true">
           <video
-            src="/media/hero-wave.mp4"
-            poster="/media/hero-wave-poster.jpg"
+            src={asset('/media/hero-wave.mp4')}
+            poster={asset('/media/hero-wave-poster.jpg')}
             autoPlay
             muted
             loop
@@ -85,7 +85,7 @@ export default function Home() {
           />
         </div>
 
-        <img className="shot shot-search" src="/media/search-grid.png" alt="GameVault search screen" />
+        <img className="shot shot-search" src={asset('/media/search-grid.png')} alt="GameVault search screen" />
 
         {/* Phone rides down the section while scrolling (sticky), like the Wix original */}
         <div className="shot shot-phone-track">
@@ -94,10 +94,10 @@ export default function Home() {
           </div>
         </div>
 
-        <img className="shot shot-social" src="/media/social-post.png" alt="Friend activity post" />
+        <img className="shot shot-social" src={asset('/media/social-post.png')} alt="Friend activity post" />
 
         <Reveal className="shot shot-rating" from="right">
-          <img src="/media/rating-card.png" alt="Rate a game" />
+          <img src={asset('/media/rating-card.png')} alt="Rate a game" />
         </Reveal>
 
         <Reveal className="story-text" from="left">

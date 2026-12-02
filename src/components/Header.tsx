@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { DOWNLOAD_ANCHOR } from '../config'
+import { DOWNLOAD_ANCHOR, asset } from '../config'
 
 export default function Header() {
   // Once the page scrolls, the header gets a dark backdrop so it never sits
@@ -16,7 +16,7 @@ export default function Header() {
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <Link to="/" className="brand reveal-fade-load">
-        <img src="/media/icon-round.png" alt="" />
+        <img src={asset('/media/icon-round.png')} alt="" />
         <span>GameVault</span>
       </Link>
       <Link to={DOWNLOAD_ANCHOR} className="btn-waitlist reveal-fade-load">

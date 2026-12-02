@@ -17,3 +17,10 @@ export const DEMO_PLAYBACK_RATE = 0.7
 // Profile-page screenshot shown next to the mission text. Drop the image in
 // public/media/ and set the path, e.g. '/media/profile-ratings.png'.
 export const PROFILE_SCREENSHOT: string | null = null
+
+/**
+ * Prefixes a site path ('/media/x.png', '/#download') with the base folder the site is
+ * served from, so it still works at pj-samuels.github.io/GameVault-Landing/.
+ * Use it for plain src/href attributes; router <Link>s add the base on their own.
+ */
+export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, '')

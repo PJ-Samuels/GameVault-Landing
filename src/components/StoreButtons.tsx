@@ -1,4 +1,4 @@
-import { APP_STORE_URL, DOWNLOAD_ANCHOR, GOOGLE_PLAY_URL } from '../config'
+import { APP_STORE_URL, DOWNLOAD_ANCHOR, GOOGLE_PLAY_URL, asset } from '../config'
 
 function AppleIcon() {
   return (
@@ -24,7 +24,7 @@ function PlayIcon() {
 
 /** App Store + Google Play buttons. Empty store URLs fall back to the download section. */
 export default function StoreButtons({ className = '' }: { className?: string }) {
-  const ext = (url: string) => (url ? { href: url, target: '_blank', rel: 'noreferrer' } : { href: DOWNLOAD_ANCHOR })
+  const ext = (url: string) => (url ? { href: url, target: '_blank', rel: 'noreferrer' } : { href: asset(DOWNLOAD_ANCHOR) })
   return (
     <div className={`store-buttons ${className}`}>
       <a className="store-btn" {...ext(APP_STORE_URL)} aria-label="Download on the App Store">

@@ -1,6 +1,6 @@
 import Reveal from '../components/Reveal'
 import StoreButtons from '../components/StoreButtons'
-import { PROFILE_SCREENSHOT } from '../config'
+import { PROFILE_SCREENSHOT, asset } from '../config'
 
 const GAME_TYPES = [
   { label: 'Daily games', games: 'Wordle, Clash Royale' },
@@ -35,7 +35,7 @@ export default function About() {
         </Reveal>
         {PROFILE_SCREENSHOT && (
           <Reveal className="mission-shot" from="right">
-            <img src={PROFILE_SCREENSHOT} alt="A GameVault profile page with game ratings" />
+            <img src={asset(PROFILE_SCREENSHOT)} alt="A GameVault profile page with game ratings" />
           </Reveal>
         )}
       </section>
