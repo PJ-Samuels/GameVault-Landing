@@ -1,0 +1,167 @@
+import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import Reveal from '../components/Reveal'
+import StoreButtons from '../components/StoreButtons'
+import { DEMO_PLAYBACK_RATE, DOWNLOAD_ANCHOR } from '../config'
+
+const ROADMAP = [
+  {
+    date: 'DEC 26',
+    title: 'Start Rating Now',
+    body: 'GameVault officially launches! Start building your collection, rating games, and tracking your gaming journey.',
+  },
+  {
+    date: 'JAN 27',
+    title: 'Better Together',
+    body: "Gaming gets social. Follow friends, see what they're playing, and discover your next favorite through your community.",
+  },
+  {
+    date: 'MAR 27',
+    title: 'Beyond the Screen',
+    body: "We're expanding the vault! Board games join the collection, bringing even more ways to track and share what you play.",
+  },
+  {
+    date: null, // rendered as a single long arrow: "and beyond"
+    title: 'The Game Never Ends',
+    body: "More features, more games, and more ways to connect. We're continuously improving GameVault with our community.",
+  },
+]
+
+/** The app screen recording, slowed down so each game stays on screen longer. */
+function DemoVideo() {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    const apply = () => {
+      v.defaultPlaybackRate = DEMO_PLAYBACK_RATE
+      v.playbackRate = DEMO_PLAYBACK_RATE
+    }
+    apply()
+    v.addEventListener('loadedmetadata', apply)
+    return () => v.removeEventListener('loadedmetadata', apply)
+  }, [])
+  return (
+    <video
+      ref={ref}
+      src="/media/app-demo.mp4"
+      poster="/media/app-demo-poster.jpg"
+      autoPlay
+      muted
+      loop
+      playsInline
+      aria-label="GameVault app screen recording"
+    />
+  )
+}
+
+// Entrance animations mirror the Wix page: hero and closing CTA float up, the story
+// text, roadmap and footer float in from the left, the rating card from the right.
+export default function Home() {
+  return (
+    <>
+      <section className="hero">
+        <Reveal className="hero-inner" from="up">
+          <h1>Unlock Your Game Vault</h1>
+          <p>
+            Keep track of the games you've played, share your favorites, and see what your friends
+            are playing. Your gaming journey, all in one place.
+          </p>
+          <Link to={DOWNLOAD_ANCHOR} className="btn-community">
+            Join the Community
+          </Link>
+        </Reveal>
+      </section>
+
+      <section className="story">
+        <div className="story-bg" aria-hidden="true">
+          <video
+            src="/media/hero-wave.mp4"
+            poster="/media/hero-wave-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        </div>
+
+        <img className="shot shot-search" src="/media/search-grid.png" alt="GameVault search screen" />
+
+        {/* Phone rides down the section while scrolling (sticky), like the Wix original */}
+        <div className="shot shot-phone-track">
+          <div className="shot-phone">
+            <DemoVideo />
+          </div>
+        </div>
+
+        <img className="shot shot-social" src="/media/social-post.png" alt="Friend activity post" />
+
+        <Reveal className="shot shot-rating" from="right">
+          <img src="/media/rating-card.png" alt="Rate a game" />
+        </Reveal>
+
+        <Reveal className="story-text" from="left">
+          <h2>
+            Every game has a story.
+            <br />
+            Track yours.
+          </h2>
+          <p>
+            From the games you couldn't put down to the ones you'd rather forget, every game is part
+            of your story.
+          </p>
+          <p>
+            GameVault is your personal space to collect, rate, and remember the games you've played,
+            while connecting with friends who love gaming just as much as you do.
+          </p>
+        </Reveal>
+      </section>
+
+      <section className="roadmap">
+        <Reveal className="roadmap-intro" from="left">
+          <h2>What's Next for GameVault?</h2>
+          <p>
+            We're just getting started. From building your personal game collection to connecting
+            with a community of players, here's a sneak peek at what's coming to GameVault.
+          </p>
+        </Reveal>
+        <Reveal className="roadmap-grid" from="left">
+          {ROADMAP.map((item) => (
+            <div key={item.title} className="roadmap-item">
+              {item.date ? (
+                <h3>{item.date}</h3>
+              ) : (
+                <h3 className="roadmap-arrow" aria-label="And beyond">
+                  {/* One long arrow, drawn to the same height as the date text */}
+                  <svg viewBox="0 0 120 40" aria-hidden="true">
+                    <path
+                      d="M4 20 H108 M90 4 L112 20 L90 36"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="5.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </h3>
+              )}
+              <p className="roadmap-title">{item.title}</p>
+              <p className="roadmap-body">{item.body}</p>
+            </div>
+          ))}
+        </Reveal>
+      </section>
+
+      <section className="cta" id="download">
+        <Reveal className="cta-inner" from="up">
+          <h2>Your next favorite game is out there.</h2>
+          <p>
+            Start building your vault, share your gaming journey, and discover what's worth playing
+            next.
+          </p>
+          <StoreButtons />
+        </Reveal>
+      </section>
+    </>
+  )
+}

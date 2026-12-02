@@ -1,0 +1,37 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import Layout from './components/Layout'
+import Home from './pages/Home'
+import About from './pages/About'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import TermsAndConditions from './pages/TermsAndConditions'
+import CookiePolicy from './pages/CookiePolicy'
+import NotFound from './pages/NotFound'
+import './styles.css'
+
+// Routes mirror the Wix prototype:
+//   /                       Home
+//   /about                  About / mission
+//   /privacy-policy         Privacy Policy
+//   /terms-and-conditions   Terms & Conditions
+//   /cookie-policy          Cookie Policy
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { index: true, element: <Home />, handle: { title: 'Home' } },
+      { path: 'about', element: <About />, handle: { title: 'About' } },
+      { path: 'privacy-policy', element: <PrivacyPolicy />, handle: { title: 'Privacy Policy' } },
+      { path: 'terms-and-conditions', element: <TermsAndConditions />, handle: { title: 'Terms & Conditions' } },
+      { path: 'cookie-policy', element: <CookiePolicy />, handle: { title: 'Cookie Policy' } },
+      { path: '*', element: <NotFound />, handle: { title: 'Page Not Found' } },
+    ],
+  },
+])
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
+)

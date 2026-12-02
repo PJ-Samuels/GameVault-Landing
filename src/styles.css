@@ -1,0 +1,995 @@
+/*
+ * 1:1 rebuild of the Wix Studio prototype.
+ *
+ * Units: Wix Studio lays the page out relative to the page width (excluding the
+ * scrollbar). `.site` is a size container, so `1cqw` here = 1% of that width,
+ * the same unit Wix uses. Every number below was measured from the live Wix page
+ * at 1024, 1280 and 1440px and fit to `px + cqw`. Where a value is plain px, it
+ * did not change with width on the original.
+ */
+:root {
+  --bg: #1d1c1f;
+  --purple: #7b62df;
+  --navy: #29395b;
+  --grey: #76747b;
+  --text: #f7f7f7;
+  --display: 'Wix Madefor Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --body: 'Wix Madefor Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  /* Wix "Float In" entrance */
+  --enter-ease: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  --enter-dur: 1200ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: 400;
+}
+
+img,
+video {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.site {
+  container-type: inline-size;
+  overflow-x: clip; /* elements floating in from the side must not cause horizontal scroll */
+}
+
+/* ---------- Entrance animations ---------- */
+/* One keyframe set per direction (no CSS variables inside @keyframes: some
+   browsers, older Safari in particular, don't animate those reliably). */
+@keyframes float-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-60px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(60px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.reveal {
+  opacity: 0;
+}
+.reveal.is-shown {
+  opacity: 1;
+  animation: var(--enter-dur) var(--enter-ease) both;
+}
+.reveal-up.is-shown {
+  animation-name: float-in-up;
+}
+.reveal-left.is-shown {
+  animation-name: float-in-left;
+}
+.reveal-right.is-shown {
+  animation-name: float-in-right;
+}
+.reveal-fade.is-shown,
+.reveal-fade-load {
+  animation: fade-in var(--enter-dur) var(--enter-ease) both;
+}
+/* Footer: same 60px slide, but easing out (moves right away instead of starting
+   slowly) and staggered column by column, so the slide-in is easy to see. */
+.site-footer .reveal.is-shown {
+  animation-duration: 1000ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-shown,
+  .reveal-fade-load {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ---------- Header (sticky, transparent, 110px) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 110px;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+.site-header.is-scrolled {
+  background: rgba(29, 28, 31, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.brand {
+  position: absolute;
+  left: 3.125cqw;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: 0.793cqw;
+  text-decoration: none;
+}
+.brand img {
+  width: 3.125cqw;
+  height: 3.125cqw;
+  border-radius: 50%;
+}
+.brand span {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+}
+.btn-waitlist {
+  position: absolute;
+  right: 3.125cqw;
+  top: 27.5px;
+  width: 150px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 21px;
+  text-decoration: none;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 364px;
+  padding: 2cqw 0 calc(46px + 3.37cqw);
+  text-align: center;
+}
+.hero h1 {
+  width: 62.5cqw;
+  margin: 0 auto;
+  font-family: var(--display);
+  font-size: 55px;
+  font-weight: 700;
+  line-height: normal;
+}
+.hero p {
+  width: 47.644cqw;
+  margin: 20px auto 0;
+  font-size: 19px;
+  line-height: 30.4px;
+}
+.btn-community {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15.625cqw;
+  height: 4.303cqw;
+  margin: 40px auto 0;
+  border-radius: 999px;
+  background: var(--grey);
+  font-size: 1.172cqw;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+/* ---------- Story / showcase ---------- */
+.story {
+  position: relative;
+  height: 81.25cqw;
+  background: var(--purple);
+}
+.story-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.story-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+}
+.shot {
+  position: absolute;
+}
+.shot-search,
+.shot-social,
+.shot-rating img {
+  object-fit: cover;
+  border-radius: 1.172cqw;
+  box-shadow: 0.2766cqw 0.2766cqw 0.781cqw rgba(0, 0, 0, 0.33);
+}
+.shot-search {
+  left: 16.635cqw;
+  top: 6.058cqw;
+  width: 22.692cqw;
+  height: 23.438cqw;
+  z-index: 1;
+}
+.shot-social {
+  left: 60.697cqw;
+  top: 30.12cqw;
+  width: 22.692cqw;
+  height: 14.231cqw;
+  z-index: 3;
+}
+.shot-rating {
+  left: 74.399cqw;
+  top: 50.144cqw;
+  width: 17.957cqw;
+  height: 9.543cqw;
+  z-index: 3;
+}
+.shot-rating img {
+  width: 100%;
+  height: 100%;
+  box-shadow: -0.2242cqw 0.3203cqw 0.781cqw rgba(0, 0, 0, 0.33);
+}
+/* The track spans the phone's travel; the phone sticks ~115px from the top of the
+   viewport while the track scrolls past, then stops at the bottom of the section. */
+.shot-phone-track {
+  left: 38.341cqw;
+  top: 1.587cqw;
+  bottom: 1.587cqw;
+  width: 23.341cqw;
+  z-index: 2;
+}
+.shot-phone {
+  position: sticky;
+  top: calc(95px + 1.95cqw);
+  height: 49.231cqw;
+  /* Hide the iOS status bar (time, recording pill, battery): the top ~4.4% of the
+     recording. The video is anchored to the bottom of the frame and made just tall
+     enough that that strip sits above the frame and gets clipped. */
+  --status-bar: 0.044;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.shot-phone video {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: calc(100% / (1 - var(--status-bar)));
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  translate: -50% 0;
+}
+.story-text {
+  position: absolute;
+  left: 7.644cqw;
+  top: 50.144cqw;
+  width: 22.644cqw;
+  z-index: 4;
+}
+.story-text h2 {
+  font-family: var(--display);
+  font-size: 2.845cqw;
+  font-weight: 700;
+  line-height: normal;
+  margin-bottom: 20px;
+}
+.story-text p {
+  font-size: 15px;
+  line-height: 21px;
+}
+
+/* ---------- Mission / about ---------- */
+.mission {
+  display: flex;
+  align-items: center;
+  gap: 6cqw;
+  min-height: calc(100vh - 110px - 360px);
+  padding: 4cqw 8cqw 0 8.005cqw;
+}
+.mission-text {
+  flex: 1;
+  max-width: 62cqw;
+}
+.mission-eyebrow {
+  display: inline-block;
+  margin-bottom: 1.425cqw;
+  padding: 0 4px;
+  background: var(--navy);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+.mission h1 {
+  text-wrap: balance;
+  font-family: var(--display);
+  font-size: max(36px, 4.297cqw);
+  font-weight: 700;
+  line-height: normal;
+  margin-bottom: 1.425cqw;
+}
+.mission-text > p:not(.mission-eyebrow) {
+  max-width: 46cqw;
+  font-size: 18px;
+  line-height: 28.8px;
+}
+.mission-text > p + p {
+  margin-top: 16px;
+}
+.mission-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 2.895cqw 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mission-types li {
+  flex: 1 1 0;
+  min-width: 180px;
+  padding: 18px 20px;
+  border: 1px solid rgba(247, 247, 247, 0.14);
+  border-radius: 1.172cqw;
+  background: rgba(123, 98, 223, 0.12);
+  font-size: 15px;
+  line-height: 21px;
+}
+.mission-types span {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+}
+.mission-shot {
+  flex: 0 0 23.341cqw;
+}
+.mission-shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Roadmap ---------- */
+.roadmap {
+  padding: 102.4px 8cqw calc(32.5px + 3.125cqw) 8.005cqw;
+}
+.roadmap-intro h2 {
+  font-family: var(--display);
+  font-size: 2.845cqw;
+  line-height: normal;
+}
+.roadmap-intro p {
+  width: 37.02cqw;
+  margin-top: 1.425cqw;
+  font-size: 15px;
+  line-height: 21px;
+}
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, calc(20.986cqw - 49.8px));
+  column-gap: 60px;
+  margin-top: 5.545cqw;
+}
+.roadmap-item h3 {
+  width: fit-content;
+  background: var(--navy);
+  font-family: var(--display);
+  font-size: 4.062cqw;
+  font-weight: 700;
+  line-height: normal;
+  margin-bottom: 20px;
+}
+.roadmap-item h3.roadmap-arrow {
+  display: flex;
+  align-items: center;
+  /* same box height as the date headings: 1em text at line-height normal */
+  height: 1.27em;
+  padding: 0 0.12em;
+}
+.roadmap-arrow svg {
+  display: block;
+  width: 2.9em;
+  height: 0.95em;
+}
+.roadmap-title {
+  font-size: 24px;
+  line-height: 38.4px;
+  margin-bottom: 0.78cqw;
+}
+.roadmap-body {
+  font-size: 18px;
+  line-height: 28.8px;
+}
+
+/* ---------- Closing CTA ---------- */
+.cta {
+  padding: calc(14.2px + 5.505cqw) 0 calc(36.2px + 3.966cqw);
+  text-align: center;
+}
+.cta h2 {
+  width: 58cqw;
+  margin: 0 auto;
+  font-family: var(--display);
+  font-size: 55px;
+  font-weight: 700;
+  line-height: normal;
+}
+.cta p {
+  width: 46.611cqw;
+  margin: 1.557cqw auto 0;
+  font-size: max(16px, 1.476cqw);
+  line-height: 1.6;
+}
+.btn-story {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19.519cqw;
+  height: 55px;
+  margin: 2.895cqw auto 0;
+  padding: 0 3px;
+  border: 1px solid #2f2b36;
+  border-radius: 100px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 15px;
+  line-height: 21px;
+  text-decoration: none;
+}
+#download {
+  scroll-margin-top: 40px;
+}
+.store-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 2.895cqw;
+}
+.store-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+  height: 58px;
+  padding: 0 22px 0 18px;
+  border: 1px solid #2f2b36;
+  border-radius: 100px;
+  background: var(--navy);
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.1;
+  transition: filter 0.2s ease;
+}
+.store-btn:hover {
+  filter: brightness(1.2);
+}
+.store-btn svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.store-btn small {
+  display: block;
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.about-cta {
+  padding-top: 6cqw;
+}
+.about-cta h2 {
+  font-size: max(32px, 2.845cqw);
+}
+.not-found {
+  min-height: 60vh;
+}
+
+/* ---------- Policy pages ---------- */
+.policy {
+  padding-bottom: 63px;
+}
+.policy-title {
+  height: 158px;
+  padding: 2cqw 0 0 3.125cqw;
+  font-family: var(--display);
+  font-size: 4.297cqw;
+  font-weight: 700;
+  line-height: normal;
+}
+.policy-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  gap: 5cqw;
+  align-items: start;
+  /* Centred card lined up with the header and title edges (3.125cqw), so the
+     right side mirrors the left instead of leaving an odd strip. */
+  margin: 0 3.125cqw;
+  padding: 4.6cqw 4cqw;
+  border: 1px solid rgba(247, 247, 247, 0.08);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #27262c 0%, #222126 100%);
+}
+.policy-body {
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #cfcdd6;
+}
+.policy-body p {
+  margin: 0 0 14px;
+}
+.policy-body a {
+  color: #b9a9ff;
+  text-decoration-color: rgba(185, 169, 255, 0.45);
+  text-underline-offset: 3px;
+}
+.policy-body a:hover {
+  color: #d6ccff;
+  text-decoration-color: currentColor;
+}
+.policy-updated {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(123, 98, 223, 0.45);
+  background: rgba(123, 98, 223, 0.14);
+  color: #d6ccff;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.policy-intro p {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.policy-section,
+.policy-contact {
+  /* Keeps a section heading clear of the sticky header when jumped to from the index */
+  scroll-margin-top: 130px;
+}
+.policy-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(247, 247, 247, 0.08);
+}
+.policy-body h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+}
+.policy-num {
+  flex: none;
+  min-width: 2ch;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: #9d89f0;
+}
+.policy-body ul {
+  margin: 4px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.policy-body li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+}
+.policy-body li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.7em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 0 0 0 3px rgba(123, 98, 223, 0.22);
+}
+.policy-contact {
+  margin-top: 48px;
+  padding: 28px 30px;
+  border: 1px solid rgba(123, 98, 223, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(123, 98, 223, 0.22), rgba(41, 57, 91, 0.35));
+  color: var(--text);
+}
+.policy-contact h2 {
+  margin-bottom: 10px;
+}
+.policy-contact p:last-child {
+  margin-bottom: 0;
+}
+.policy-toc {
+  position: sticky;
+  top: 130px;
+  padding: 22px 24px;
+  border: 1px solid rgba(247, 247, 247, 0.08);
+  border-radius: 14px;
+  background: rgba(247, 247, 247, 0.03);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.policy-toc > p {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 247, 247, 0.7);
+}
+.policy-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+.policy-toc li {
+  counter-increment: toc;
+}
+.policy-toc a {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  color: rgba(247, 247, 247, 0.85);
+  text-decoration: none;
+}
+.policy-toc li:last-child a::before {
+  content: '';
+  min-width: 2ch;
+}
+.policy-toc li:not(:last-child) a::before {
+  content: counter(toc, decimal-leading-zero);
+  min-width: 2ch;
+  color: #9d89f0;
+}
+.policy-toc a:hover {
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  background: var(--purple);
+  padding: 4.014cqw 3.125cqw 4cqw;
+}
+.footer-about {
+  width: 26.731cqw;
+}
+.footer-about h2 {
+  font-family: var(--display);
+  font-size: 2.344cqw;
+  line-height: 1.4;
+}
+.footer-about p {
+  margin-top: 1.566cqw;
+  font-size: 14px;
+  line-height: 22.4px;
+}
+.footer-col {
+  position: absolute;
+}
+.footer-menu {
+  left: 52.32cqw;
+  top: 4.014cqw;
+  width: 8.774cqw;
+}
+.footer-policy {
+  left: 67.33cqw;
+  top: 4.183cqw;
+  width: 10.07cqw;
+}
+.footer-social {
+  left: 85.33cqw;
+  top: 4.183cqw;
+  width: 9.375cqw;
+}
+.footer-heading {
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: normal;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 1.18cqw;
+  font-size: 14px;
+  line-height: 26.6px;
+}
+.footer-menu .footer-links {
+  margin-top: 0.95cqw;
+}
+.footer-links a {
+  text-decoration: none;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+}
+.footer-copy {
+  margin-top: 4.58cqw;
+  font-size: 14px;
+  line-height: normal;
+}
+
+/* ---------- Mobile (below Wix Studio's 750px breakpoint) ---------- */
+@media (max-width: 750px) {
+  .site-header {
+    height: 72px;
+  }
+  .brand {
+    left: 16px;
+    gap: 8px;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .btn-waitlist {
+    right: 16px;
+    top: 14px;
+    width: auto;
+    height: 44px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 24px 20px 64px;
+  }
+  .hero h1,
+  .cta h2 {
+    width: auto;
+    font-size: 38px;
+  }
+  .hero p,
+  .cta p {
+    width: auto;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .btn-community {
+    width: 180px;
+    height: 46px;
+    font-size: 14px;
+  }
+
+  .story {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 48px 20px;
+  }
+  .shot,
+  .story-text {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    z-index: 1;
+  }
+  .shot-search,
+  .shot-social {
+    aspect-ratio: 1;
+    width: 100%;
+    height: auto;
+  }
+  .shot-search,
+  .shot-social,
+  .shot-rating img {
+    border-radius: 12px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.33);
+  }
+  .story-text {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 12px;
+  }
+  .story-text h2 {
+    font-size: 28px;
+  }
+  .shot-rating {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 70%;
+  }
+  .shot-phone-track {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 62%;
+    order: 5;
+  }
+  .shot-phone {
+    position: relative; /* not sticky on mobile, but still the video's frame */
+    height: auto;
+    aspect-ratio: 236 / 497;
+  }
+
+  .mission {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    padding: 64px 20px 0;
+  }
+  .mission-text,
+  .mission-text > p:not(.mission-eyebrow) {
+    max-width: none;
+  }
+  .mission {
+    min-height: 0;
+    padding-top: 24px;
+  }
+  .mission-eyebrow,
+  .mission h1 {
+    margin-bottom: 12px;
+  }
+  .mission h1 {
+    font-size: 32px;
+  }
+  .mission-text > p:not(.mission-eyebrow) {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .mission-types {
+    margin-top: 24px;
+  }
+  .mission-types li {
+    border-radius: 12px;
+  }
+  .mission-shot {
+    flex: none;
+    width: 62%;
+    align-self: center;
+  }
+
+  .roadmap {
+    padding: 64px 20px 72px;
+  }
+  .roadmap-intro h2 {
+    font-size: 26px;
+  }
+  .roadmap-intro p {
+    width: auto;
+    margin-top: 12px;
+  }
+  .roadmap-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+    margin-top: 40px;
+  }
+  .roadmap-item h3 {
+    font-size: 32px;
+  }
+  .roadmap-title {
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .roadmap-body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .btn-story,
+  .store-buttons {
+    margin-top: 24px;
+  }
+  .btn-story {
+    width: 200px;
+  }
+  .cta {
+    padding: 64px 20px 80px;
+  }
+
+  .policy-title {
+    height: auto;
+    padding: 24px 20px 32px;
+    font-size: 34px;
+  }
+  .policy-card {
+    display: block;
+    margin: 0 12px;
+    padding: 28px 20px 36px;
+    border-radius: 14px;
+  }
+  .policy-toc {
+    display: none;
+  }
+  .policy-body h2 {
+    font-size: 20px;
+  }
+  .policy-contact {
+    padding: 22px 20px;
+  }
+
+  .site-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 40px 20px 32px;
+  }
+  .footer-about,
+  .footer-copy {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+  .footer-about h2 {
+    font-size: 24px;
+  }
+  .footer-about p {
+    margin-top: 16px;
+  }
+  .footer-col {
+    position: static;
+    width: auto;
+  }
+  .footer-links,
+  .footer-menu .footer-links {
+    margin-top: 10px;
+  }
+  .footer-copy {
+    margin-top: 0;
+  }
+}
