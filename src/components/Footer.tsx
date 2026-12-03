@@ -7,10 +7,9 @@ export default function Footer() {
     <footer className="site-footer">
       <Reveal className="footer-about" from="left">
         <h2>GameVault</h2>
-        {/* Wix placeholder copy, kept 1:1 with the prototype; replace with a real blurb. */}
         <p>
-          This is a paragraph. Click to edit and add your own text. Add any information you want to
-          share with users. Change the font, size or scale to get the look you want.
+          Track, rate and share every game you play, from console and PC to mobile, daily puzzles
+          and board games, and see what your friends are playing.
         </p>
       </Reveal>
 
@@ -25,8 +24,7 @@ export default function Footer() {
         <p className="footer-heading">Policy</p>
         <div className="footer-links">
           <Link to="/privacy-policy">Privacy Policy</Link>
-          <Link to="/terms-and-conditions">Term &amp; Conditions</Link>
-          <Link to="/cookie-policy">Cookie Policy</Link>
+          <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
         </div>
       </Reveal>
 

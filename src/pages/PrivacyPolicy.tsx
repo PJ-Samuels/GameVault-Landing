@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import PolicyPage, { type PolicySection } from '../components/PolicyPage'
 
 const sections: PolicySection[] = [
@@ -104,12 +103,15 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          We may use cookies and similar technologies to support website functionality, understand
-          how our Services are used, and improve the user experience.
+          Our website does not currently use cookies, analytics, or similar tracking technologies.
         </p>
         <p>
-          You may be able to manage certain cookie preferences through your browser settings or
-          other available controls. See our <Link to="/cookie-policy">Cookie Policy</Link>.
+          The GameVault app may store information on your device, such as keeping you signed in,
+          so that it works properly.
+        </p>
+        <p>
+          If we begin using cookies or similar technologies on our website, we will update this
+          Privacy Policy and ask for your consent where required by law.
         </p>
       </>
     ),

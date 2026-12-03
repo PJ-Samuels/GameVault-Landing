@@ -166,10 +166,36 @@ a {
   font-size: 18px;
   font-weight: 700;
 }
-.btn-waitlist {
+.header-actions {
   position: absolute;
   right: 3.125cqw;
   top: 27.5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.btn-social {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 247, 247, 0.22);
+  color: #fff;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn-social:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.btn-social svg {
+  width: 22px;
+  height: 22px;
+}
+.btn-social[aria-disabled='true'] {
+  cursor: default;
+}
+.btn-waitlist {
   width: 150px;
   height: 55px;
   display: flex;
@@ -182,6 +208,165 @@ a {
   font-weight: 700;
   line-height: 21px;
   text-decoration: none;
+}
+
+button.btn-social {
+  padding: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Discord "request to join" popup ---------- */
+.discord-dialog {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text);
+  overflow: auto;
+}
+.discord-dialog::backdrop {
+  background: rgba(10, 9, 12, 0.7);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.discord-dialog[open] {
+  animation: discord-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes discord-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+.discord-panel {
+  position: relative;
+  padding: 32px 30px 28px;
+  border: 1px solid rgba(247, 247, 247, 0.12);
+  border-radius: 20px;
+  background: linear-gradient(160deg, #2b2840 0%, #222126 55%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.discord-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(247, 247, 247, 0.08);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.discord-close:hover {
+  background: rgba(247, 247, 247, 0.16);
+}
+.discord-badge {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: var(--purple);
+}
+.discord-badge svg {
+  width: 28px;
+  height: 28px;
+}
+.discord-panel h2 {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.discord-lead,
+.discord-done p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+.discord-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+.discord-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.discord-form label em {
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.6;
+}
+.discord-form input,
+.discord-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(247, 247, 247, 0.16);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  resize: vertical;
+}
+.discord-form input::placeholder,
+.discord-form textarea::placeholder {
+  color: rgba(247, 247, 247, 0.38);
+}
+.discord-form input:focus,
+.discord-form textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(123, 98, 223, 0.3);
+}
+.discord-error {
+  color: #ff9c9c;
+  font-size: 14px;
+}
+.btn-discord-submit {
+  width: 100%;
+  height: 52px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 100px;
+  background: var(--purple);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+.btn-discord-submit:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+.btn-discord-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.discord-done .btn-discord-submit {
+  margin-top: 22px;
+}
+@media (max-width: 440px) {
+  .discord-panel {
+    padding: 28px 20px 22px;
+  }
+  .discord-panel h2 {
+    font-size: 22px;
+  }
 }
 
 /* ---------- Hero ---------- */
@@ -421,6 +606,77 @@ a {
 .roadmap-body {
   font-size: 18px;
   line-height: 28.8px;
+}
+
+/* ---------- Learn more (links to /about) ---------- */
+.learn-more {
+  padding: calc(20px + 2cqw) 8.005cqw 0;
+}
+.learn-more-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: calc(24px + 1.6cqw) calc(24px + 2cqw);
+  border: 1px solid rgba(247, 247, 247, 0.12);
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(123, 98, 223, 0.28), rgba(41, 57, 91, 0.35));
+}
+.learn-more-card h2 {
+  font-family: var(--display);
+  font-size: max(26px, 2.4cqw);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.learn-more-card p {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+.btn-learn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 55px;
+  padding: 0 28px;
+  border-radius: 100px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+.btn-learn:hover {
+  filter: brightness(1.15);
+}
+
+/* ---------- Small privacy & terms strip ---------- */
+.home-legal {
+  margin: 0 8.005cqw;
+  padding: 22px 0 calc(20px + 1.5cqw);
+  border-top: 1px solid rgba(247, 247, 247, 0.1);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.home-legal p {
+  opacity: 0.7;
+}
+.home-legal nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.home-legal a {
+  color: #b9a9ff;
+  text-decoration: none;
+}
+.home-legal a:hover {
+  text-decoration: underline;
 }
 
 /* ---------- Closing CTA ---------- */
@@ -760,13 +1016,40 @@ a {
     width: 32px;
     height: 32px;
   }
-  .btn-waitlist {
+  .header-actions {
     right: 16px;
     top: 14px;
+    gap: 8px;
+  }
+  .btn-social {
+    width: 44px;
+    height: 44px;
+  }
+  .btn-social svg {
+    width: 19px;
+    height: 19px;
+  }
+  .btn-waitlist {
     width: auto;
     height: 44px;
     padding: 0 18px;
     font-size: 13px;
+  }
+
+  .learn-more {
+    padding: 40px 20px 0;
+  }
+  .learn-more-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+  }
+  .learn-more-card p {
+    font-size: 16px;
+  }
+  .home-legal {
+    margin: 0 20px;
   }
 
   .hero {
@@ -960,5 +1243,34 @@ a {
   }
   .footer-copy {
     margin-top: 0;
+  }
+}
+
+/* Narrow phones: header holds the brand, two social icons and Download Now */
+@media (max-width: 440px) {
+  .header-actions {
+    top: 18px;
+    gap: 6px;
+  }
+  .btn-social {
+    width: 36px;
+    height: 36px;
+  }
+  .btn-social svg {
+    width: 17px;
+    height: 17px;
+  }
+  .btn-waitlist {
+    height: 36px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+  .brand span {
+    font-size: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .brand span {
+    display: none;
   }
 }

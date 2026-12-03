@@ -8,6 +8,12 @@ export const DOWNLOAD_ANCHOR = '/#download'
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/gamevault.app'
 
+// Where "Request to join the Discord" popup submissions go. Set this to a form
+// service endpoint (e.g. a free Formspree form: 'https://formspree.io/f/xxxxxxx')
+// to receive requests by email without the visitor leaving the site. While it is
+// empty, submitting opens the visitor's email app addressed to CONTACT_EMAIL.
+export const DISCORD_REQUEST_ENDPOINT = ''
+
 // Official contact address, used on the policy pages and in the footer.
 export const CONTACT_EMAIL = 'gamevaultapp.info@gmail.com'
 

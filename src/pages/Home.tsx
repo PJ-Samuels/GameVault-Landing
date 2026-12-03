@@ -152,6 +152,18 @@ export default function Home() {
         </Reveal>
       </section>
 
+      <section className="learn-more">
+        <Reveal className="learn-more-card" from="up">
+          <div>
+            <h2>Learn more about the app</h2>
+            <p>Why we built GameVault, and how it brings your friends and your games together.</p>
+          </div>
+          <Link to="/about" className="btn-learn">
+            About GameVault <span aria-hidden="true">→</span>
+          </Link>
+        </Reveal>
+      </section>
+
       <section className="cta" id="download">
         <Reveal className="cta-inner" from="up">
           <h2>Your next favorite game is out there.</h2>
@@ -162,6 +174,15 @@ export default function Home() {
           <StoreButtons />
         </Reveal>
       </section>
+
+      <Reveal as="section" className="home-legal" from="fade" aria-label="Privacy and terms">
+        <p>How we handle your data and the rules for using GameVault:</p>
+        <nav>
+          <Link to="/privacy-policy">Privacy Policy</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+        </nav>
+      </Reveal>
     </>
   )
 }

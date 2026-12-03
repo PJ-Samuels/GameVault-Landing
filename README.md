@@ -14,7 +14,6 @@ npm run build    # outputs dist/
 | `/` | Home |
 | `/privacy-policy` | Privacy Policy |
 | `/terms-and-conditions` | Terms & Conditions |
-| `/cookie-policy` | Cookie Policy (placeholder) |
 
 Unknown paths render a 404 page. `vercel.json` and `public/_redirects` (Netlify) rewrite all paths to `index.html` so deep links work.
 

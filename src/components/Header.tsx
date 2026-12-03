@@ -1,6 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { DOWNLOAD_ANCHOR, asset } from '../config'
+import { DOWNLOAD_ANCHOR, INSTAGRAM_URL, asset } from '../config'
+import DiscordRequest from './DiscordRequest'
+
+const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4.2" />
+    <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+  </svg>
+)
+
+/** Opens in a new tab; with no URL yet it renders as an inert placeholder. */
+const social = (url: string) =>
+  url ? { href: url, target: '_blank', rel: 'noreferrer' } : { 'aria-disabled': true }
 
 export default function Header() {
   // Once the page scrolls, the header gets a dark backdrop so it never sits
@@ -19,9 +32,15 @@ export default function Header() {
         <img src={asset('/media/icon-round.png')} alt="" />
         <span>GameVault</span>
       </Link>
-      <Link to={DOWNLOAD_ANCHOR} className="btn-waitlist reveal-fade-load">
-        Download Now
-      </Link>
+      <div className="header-actions reveal-fade-load">
+        <a className="btn-social" {...social(INSTAGRAM_URL)} aria-label="GameVault on Instagram">
+          <InstagramIcon />
+        </a>
+        <DiscordRequest />
+        <Link to={DOWNLOAD_ANCHOR} className="btn-waitlist">
+          Download Now
+        </Link>
+      </div>
     </header>
   )
 }

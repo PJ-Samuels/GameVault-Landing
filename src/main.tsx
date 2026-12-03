@@ -6,7 +6,6 @@ import Home from './pages/Home'
 import About from './pages/About'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsAndConditions from './pages/TermsAndConditions'
-import CookiePolicy from './pages/CookiePolicy'
 import NotFound from './pages/NotFound'
 import './styles.css'
 
@@ -15,7 +14,6 @@ import './styles.css'
 //   /about                  About / mission
 //   /privacy-policy         Privacy Policy
 //   /terms-and-conditions   Terms & Conditions
-//   /cookie-policy          Cookie Policy
 const router = createBrowserRouter([
   {
     element: <Layout />,
@@ -24,7 +22,6 @@ const router = createBrowserRouter([
       { path: 'about', element: <About />, handle: { title: 'About' } },
       { path: 'privacy-policy', element: <PrivacyPolicy />, handle: { title: 'Privacy Policy' } },
       { path: 'terms-and-conditions', element: <TermsAndConditions />, handle: { title: 'Terms & Conditions' } },
-      { path: 'cookie-policy', element: <CookiePolicy />, handle: { title: 'Cookie Policy' } },
       { path: '*', element: <NotFound />, handle: { title: 'Page Not Found' } },
     ],
   },
