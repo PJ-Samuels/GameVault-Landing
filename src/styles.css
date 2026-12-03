@@ -361,31 +361,6 @@ a {
 .mission-text > p + p {
   margin-top: 16px;
 }
-.mission-types {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 2.895cqw 0 0;
-  padding: 0;
-  list-style: none;
-}
-.mission-types li {
-  flex: 1 1 0;
-  min-width: 180px;
-  padding: 18px 20px;
-  border: 1px solid rgba(247, 247, 247, 0.14);
-  border-radius: 1.172cqw;
-  background: rgba(123, 98, 223, 0.12);
-  font-size: 15px;
-  line-height: 21px;
-}
-.mission-types span {
-  display: block;
-  margin-bottom: 6px;
-  font-family: var(--display);
-  font-size: 18px;
-  font-weight: 700;
-}
 .mission-shot {
   flex: 0 0 23.341cqw;
 }
@@ -891,12 +866,6 @@ a {
   .mission-text > p:not(.mission-eyebrow) {
     font-size: 16px;
     line-height: 1.6;
-  }
-  .mission-types {
-    margin-top: 24px;
-  }
-  .mission-types li {
-    border-radius: 12px;
   }
   .mission-shot {
     flex: none;

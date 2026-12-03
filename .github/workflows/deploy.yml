@@ -24,11 +24,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Served from the custom domain in public/CNAME (gamevaultapp.net), so the
+      # site lives at /. To serve from pj-samuels.github.io/GameVault-Landing/
+      # instead, delete public/CNAME and add  env: BASE_PATH: /GameVault-Landing/
       - run: npm run build
-        env:
-          # The site is served from pj-samuels.github.io/GameVault-Landing/.
-          # Delete this line once a custom domain (public/CNAME) is set up.
-          BASE_PATH: /GameVault-Landing/
       # GitHub Pages has no rewrites: serve the app for any unknown path so
       # refreshing /privacy-policy etc. still loads the React router.
       - run: cp dist/index.html dist/404.html

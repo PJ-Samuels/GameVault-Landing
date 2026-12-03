@@ -2,12 +2,6 @@ import Reveal from '../components/Reveal'
 import StoreButtons from '../components/StoreButtons'
 import { PROFILE_SCREENSHOT, asset } from '../config'
 
-const GAME_TYPES = [
-  { label: 'Daily games', games: 'Wordle, Clash Royale' },
-  { label: 'Blockbusters', games: 'GTA VI, Fortnite, Overwatch' },
-  { label: 'Indie gems', games: 'Silksong' },
-]
-
 export default function About() {
   return (
     <>
@@ -16,22 +10,25 @@ export default function About() {
           <p className="mission-eyebrow">Our Mission</p>
           <h1>One place for everything you play.</h1>
           <p>
-            We built GameVault so you can see what everyone is playing, across every platform. Quick
-            daily games like Wordle and Clash Royale, the biggest releases like GTA VI, Fortnite and
-            Overwatch, and indie gems like Silksong all belong in your vault.
+            Games bring people together, but the way we play is scattered. Your friends might be on
+            PlayStation, Xbox, Switch or PC. Some are hooked on a mobile game, some are deep in
+            a daily puzzle, and some would rather break out a board game on game night. Every
+            platform keeps its own library, its own friends list and its own achievements, and none
+            of them talk to each other.
           </p>
           <p>
-            Most of all, it's about your friends. See what they're playing and which console
-            they're on, so you can jump in and play together.
+            GameVault was built to connect people across all of it. It's one place to keep track of
+            every game you play, whether that's a console blockbuster like GTA VI, a PC favorite
+            like Overwatch, a mobile habit like Clash Royale, a daily Wordle, an indie gem like
+            Silksong, or the board game you can't stop bringing to the table. And more importantly,
+            it's a place to enjoy them with your friends.
           </p>
-          <ul className="mission-types">
-            {GAME_TYPES.map((t) => (
-              <li key={t.label}>
-                <span>{t.label}</span>
-                {t.games}
-              </li>
-            ))}
-          </ul>
+          <p>
+            Rate what you've played, share your favorites, and see what everyone else is playing,
+            no matter where they play it. Most of all, GameVault is about your friends: see what
+            they're into and which platform they're on, so it's easy to find something to play
+            together.
+          </p>
         </Reveal>
         {PROFILE_SCREENSHOT && (
           <Reveal className="mission-shot" from="right">
