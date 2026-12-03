@@ -6,17 +6,17 @@ import { DEMO_PLAYBACK_RATE, DOWNLOAD_ANCHOR, asset } from '../config'
 
 const ROADMAP = [
   {
-    date: 'DEC 26',
+    date: 'JAN 27',
     title: 'Start Rating Now',
     body: 'GameVault officially launches! Start building your collection, rating games, and tracking your gaming journey.',
   },
   {
-    date: 'JAN 27',
+    date: 'MAY 27',
     title: 'Better Together',
     body: "Gaming gets social. Follow friends, see what they're playing, and discover your next favorite through your community.",
   },
   {
-    date: 'MAR 27',
+    date: 'AUG 27',
     title: 'Beyond the Screen',
     body: "We're expanding the vault! Board games join the collection, bringing even more ways to track and share what you play.",
   },
