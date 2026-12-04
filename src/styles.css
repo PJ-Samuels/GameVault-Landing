@@ -369,6 +369,85 @@ button.btn-social {
   }
 }
 
+/* ---------- "Email us" options menu ---------- */
+.email-menu {
+  position: relative;
+  display: inline-block;
+}
+.email-menu-trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.email-menu-trigger:hover {
+  text-decoration: underline;
+}
+.email-menu-pop {
+  position: absolute;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 210px;
+  padding: 6px;
+  border: 1px solid rgba(247, 247, 247, 0.12);
+  border-radius: 12px;
+  background: #26242c;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  animation: email-pop 0.18s ease-out;
+}
+@keyframes email-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.email-menu-below-start {
+  top: calc(100% + 8px);
+  left: 0;
+}
+.email-menu-above-end {
+  bottom: calc(100% + 8px);
+  right: 0;
+}
+.email-menu-address {
+  padding: 8px 10px 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(247, 247, 247, 0.1);
+  font-size: 12px;
+  opacity: 0.65;
+}
+.email-menu .email-menu-pop a,
+.email-menu .email-menu-pop button {
+  display: block;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.email-menu .email-menu-pop a:hover,
+.email-menu .email-menu-pop button:hover,
+.email-menu .email-menu-pop a:focus-visible,
+.email-menu .email-menu-pop button:focus-visible {
+  outline: none;
+  background: rgba(123, 98, 223, 0.35);
+  text-decoration: none;
+}
+
 /* ---------- Hero ---------- */
 .hero {
   min-height: 364px;
@@ -406,7 +485,9 @@ button.btn-social {
 /* ---------- Story / showcase ---------- */
 .story {
   position: relative;
-  height: 81.25cqw;
+  /* At least tall enough for the right-hand zigzag; the left column (in normal
+     flow) makes it taller if the description wraps onto more lines. */
+  min-height: 86cqw;
   background: var(--purple);
 }
 .story-bg {
@@ -424,36 +505,69 @@ button.btn-social {
   position: absolute;
 }
 .shot-search,
-.shot-social,
-.shot-rating img {
+.shot img {
   object-fit: cover;
   border-radius: 1.172cqw;
   box-shadow: 0.2766cqw 0.2766cqw 0.781cqw rgba(0, 0, 0, 0.33);
 }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .shot-search {
-  left: 16.635cqw;
-  top: 6.058cqw;
-  width: 22.692cqw;
-  height: 23.438cqw;
+  left: 16.6cqw;
+  top: 4cqw;
+  width: 21cqw;
+  height: 21.7cqw;
+  object-position: top;
   z-index: 1;
 }
+
+/* ---- Right side: one zigzag (A at 62.3cqw, B at 79cqw), top to bottom ---- */
+.shot-discover,
+.shot-status,
+.shot-review-zelda,
+.shot-review-bloons,
 .shot-social {
-  left: 60.697cqw;
-  top: 30.12cqw;
-  width: 22.692cqw;
-  height: 14.231cqw;
+  width: 19.5cqw;
+  height: auto;
   z-index: 3;
 }
-.shot-rating {
-  left: 74.399cqw;
-  top: 50.144cqw;
-  width: 17.957cqw;
-  height: 9.543cqw;
-  z-index: 3;
+.shot-discover { left: 62.3cqw; top: 3cqw; }
+.shot-status { left: 79cqw; top: 28.5cqw; }
+.shot-review-zelda { left: 62.3cqw; top: 41cqw; }
+.shot-review-bloons { left: 79cqw; top: 55cqw; }
+.shot-social { left: 62.3cqw; top: 70cqw; }
+
+/* ---- Left side (normal flow): description, then Playing / Played / Want to Play cards ---- */
+.story-left {
+  position: relative;
+  z-index: 4;
+  width: 26cqw;
+  margin-left: 7.644cqw;
+  padding: 28.5cqw 0 3cqw;
 }
-.shot-rating img {
+.story-values {
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+  margin-top: 2cqw;
+}
+.story-value {
+  width: 18cqw;
+}
+.story-value:nth-child(2) {
+  margin-left: 4cqw;
+}
+.story-value:nth-child(3) {
+  margin-left: 1.5cqw;
+}
+.story-value img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  border-radius: 1.172cqw;
   box-shadow: -0.2242cqw 0.3203cqw 0.781cqw rgba(0, 0, 0, 0.33);
 }
 /* The track spans the phone's travel; the phone sticks ~115px from the top of the
@@ -469,10 +583,10 @@ button.btn-social {
   position: sticky;
   top: calc(95px + 1.95cqw);
   height: 49.231cqw;
-  /* Hide the iOS status bar (time, recording pill, battery): the top ~4.4% of the
+  /* Hide the iOS status bar (time, recording dot, battery): the top ~6.9% of the
      recording. The video is anchored to the bottom of the frame and made just tall
      enough that that strip sits above the frame and gets clipped. */
-  --status-bar: 0.044;
+  --status-bar: 0.069;
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
@@ -488,11 +602,7 @@ button.btn-social {
   translate: -50% 0;
 }
 .story-text {
-  position: absolute;
-  left: 7.644cqw;
-  top: 50.144cqw;
   width: 22.644cqw;
-  z-index: 4;
 }
 .story-text h2 {
   font-family: var(--display);
@@ -811,6 +921,16 @@ button.btn-social {
   color: #d6ccff;
   text-decoration-color: currentColor;
 }
+.policy-contact .email-menu-trigger {
+  color: #b9a9ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(185, 169, 255, 0.45);
+  text-underline-offset: 3px;
+}
+.policy-contact .email-menu-trigger:hover {
+  color: #d6ccff;
+  text-decoration-color: currentColor;
+}
 .policy-updated {
   display: inline-block;
   padding: 2px 12px;
@@ -1088,15 +1208,21 @@ button.btn-social {
     height: auto;
     z-index: 1;
   }
-  .shot-search,
-  .shot-social {
-    aspect-ratio: 1;
+  /* Two phone screens side by side, then the activity and rating cards stacked */
+  .shot-search {
+    grid-column: 1;
+    grid-row: 2;
     width: 100%;
     height: auto;
+    aspect-ratio: 236 / 497;
+  }
+  .shot-phone-track {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
   }
   .shot-search,
-  .shot-social,
-  .shot-rating img {
+  .shot img {
     border-radius: 12px;
     box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.33);
   }
@@ -1108,19 +1234,32 @@ button.btn-social {
   .story-text h2 {
     font-size: 28px;
   }
-  .shot-rating {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: 70%;
+  .story-left,
+  .story-values {
+    display: contents;
   }
-  .shot-phone-track {
+  .story-value,
+  .story-value:nth-child(n) {
+    margin: 0;
+  }
+  .story-value img {
+    border-radius: 12px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.33);
+  }
+  .shot-discover,
+  .shot-status,
+  .shot-social,
+  .shot-review-zelda,
+  .shot-review-bloons,
+  .story-value {
     grid-column: 1 / -1;
     justify-self: center;
-    width: 62%;
-    order: 5;
+    width: 100%;
+    max-width: 440px;
   }
   .shot-phone {
     position: relative; /* not sticky on mobile, but still the video's frame */
+    top: 0;
     height: auto;
     aspect-ratio: 236 / 497;
   }

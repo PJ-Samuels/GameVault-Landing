@@ -85,7 +85,11 @@ export default function Home() {
           />
         </div>
 
-        <img className="shot shot-search" src={asset('/media/search-grid.png')} alt="GameVault search screen" />
+        <img
+          className="shot shot-search"
+          src={asset('/media/search-screen.jpg')}
+          alt="GameVault search screen with popular games like Grand Theft Auto VI and Silksong"
+        />
 
         {/* Phone rides down the section while scrolling (sticky), like the Wix original */}
         <div className="shot shot-phone-track">
@@ -94,27 +98,79 @@ export default function Home() {
           </div>
         </div>
 
-        <img className="shot shot-social" src={asset('/media/social-post.png')} alt="Friend activity post" />
-
-        <Reveal className="shot shot-rating" from="right">
-          <img src={asset('/media/rating-card.png')} alt="Rate a game" />
+        {/* Right side: app screens and friend activity, zigzagging down */}
+        <Reveal className="shot shot-discover" from="right">
+          <img
+            src={asset('/media/discover-header.jpg')}
+            alt="GameVault Discover page featuring Grand Theft Auto VI"
+          />
         </Reveal>
 
-        <Reveal className="story-text" from="left">
-          <h2>
-            Every game has a story.
-            <br />
-            Track yours.
-          </h2>
-          <p>
-            From the games you couldn't put down to the ones you'd rather forget, every game is part
-            of your story.
-          </p>
-          <p>
-            GameVault is your personal space to collect, rate, and remember the games you've played,
-            while connecting with friends who love gaming just as much as you do.
-          </p>
+        <Reveal className="shot shot-status" from="right" delay={100}>
+          <img
+            src={asset('/media/rating-card.png')}
+            alt="Rate a game from half a star to five, and mark it Played, Playing, Want to Play or Dropped"
+          />
         </Reveal>
+
+        <Reveal className="shot shot-review-zelda" from="right">
+          <img
+            src={asset('/media/review-zelda.jpg')}
+            alt="A friend is playing The Legend of Zelda: Tears of the Kingdom, rated five stars"
+          />
+        </Reveal>
+
+        <Reveal className="shot shot-review-bloons" from="right" delay={100}>
+          <img src={asset('/media/social-post.png')} alt="A friend's rating of Bloons TD 6" />
+        </Reveal>
+
+        <Reveal className="shot shot-social" from="right">
+          <img
+            src={asset('/media/review-gta6.jpg')}
+            alt="A friend's five-star review of Grand Theft Auto VI"
+          />
+        </Reveal>
+
+        {/* Left side, in normal flow so the section grows if the text wraps more:
+            the description, then games marked Playing, Played and Want to Play under it */}
+        <div className="story-left">
+          <Reveal className="story-text" from="left">
+            <h2>
+              Every game has a story.
+              <br />
+              Track yours.
+            </h2>
+            <p>
+              From the games you couldn't put down to the ones you'd rather forget, every game is
+              part of your story.
+            </p>
+            <p>
+              GameVault is your personal space to collect, rate, and remember the games you've
+              played, while connecting with friends who love gaming just as much as you do.
+            </p>
+          </Reveal>
+
+          <div className="story-values">
+            <Reveal className="story-value" from="left">
+              <img
+                src={asset('/media/card-zelda-ocarina.jpg')}
+                alt="The Legend of Zelda: Ocarina of Time rated five stars and marked Playing"
+              />
+            </Reveal>
+            <Reveal className="story-value" from="left" delay={100}>
+              <img
+                src={asset('/media/card-mariokart.jpg')}
+                alt="Mario Kart 8 Deluxe rated five stars and marked played"
+              />
+            </Reveal>
+            <Reveal className="story-value" from="left" delay={200}>
+              <img
+                src={asset('/media/card-pokemon-emerald.jpg')}
+                alt="Pokémon Emerald Version marked Want to Play"
+              />
+            </Reveal>
+          </div>
+        </div>
       </section>
 
       <section className="roadmap">

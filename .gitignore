@@ -3,3 +3,6 @@ dist
 .DS_Store
 .claude/
 *.local
+
+# Full-size originals of the site images/video (kept locally, not published)
+media-originals/

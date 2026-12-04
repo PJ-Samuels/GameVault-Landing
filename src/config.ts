@@ -18,11 +18,11 @@ export const DISCORD_REQUEST_ENDPOINT = ''
 export const CONTACT_EMAIL = 'gamevaultapp.info@gmail.com'
 
 // Playback speed of the app screen recording in the showcase (1 = original speed).
-export const DEMO_PLAYBACK_RATE = 0.7
+export const DEMO_PLAYBACK_RATE = 1
 
 // Profile-page screenshot shown next to the mission text. Drop the image in
 // public/media/ and set the path, e.g. '/media/profile-ratings.png'.
-export const PROFILE_SCREENSHOT: string | null = null
+export const PROFILE_SCREENSHOT: string | null = '/media/profile-ratings.jpg'
 
 /**
  * Prefixes a site path ('/media/x.png', '/#download') with the base folder the site is

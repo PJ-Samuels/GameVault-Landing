@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
-import { CONTACT_EMAIL, INSTAGRAM_URL } from '../config'
+import { INSTAGRAM_URL } from '../config'
+import EmailMenu from './EmailMenu'
 
 export default function Footer() {
   return (
@@ -34,7 +35,7 @@ export default function Footer() {
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
             Instagram
           </a>
-          <a href={`mailto:${CONTACT_EMAIL}`}>Email us</a>
+          <EmailMenu placement="above-end">Email us</EmailMenu>
         </div>
       </Reveal>
 
