@@ -34,10 +34,10 @@ export default function StoreButtons({ className = '' }: { className?: string })
           App Store
         </span>
       </a>
-      <a className="store-btn" {...ext(GOOGLE_PLAY_URL)} aria-label="Get it on Google Play">
+      <a className="store-btn" {...ext(GOOGLE_PLAY_URL)} aria-label="Download on the Google Play">
         <PlayIcon />
         <span>
-          <small>Get it on</small>
+          <small>Download on the</small>
           Google Play
         </span>
       </a>
