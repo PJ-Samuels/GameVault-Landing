@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import StoreButtons from '../components/StoreButtons'
 import { DEMO_PLAYBACK_RATE, DOWNLOAD_ANCHOR, asset } from '../config'
+// Imported (not in public/) so the built filename includes a content hash: when the
+// recording is replaced, the URL changes and browsers can't keep showing an old copy.
+import demoVideo from '../assets/app-demo.mp4'
+import demoPoster from '../assets/app-demo-poster.jpg'
 
 const ROADMAP = [
   {
@@ -44,8 +48,8 @@ function DemoVideo() {
   return (
     <video
       ref={ref}
-      src={asset('/media/app-demo.mp4')}
-      poster={asset('/media/app-demo-poster.jpg')}
+      src={demoVideo}
+      poster={demoPoster}
       autoPlay
       muted
       loop
