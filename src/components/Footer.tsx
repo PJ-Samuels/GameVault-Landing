@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import { INSTAGRAM_URL } from '../config'
 import EmailMenu from './EmailMenu'
+import { TM } from './TM'
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <Reveal className="footer-about" from="left">
-        <h2>GameVault</h2>
+        <h2>GameVault<TM /></h2>
         <p>
           Track, rate and share every game you play, from console and PC to mobile, daily puzzles
           and board games, and see what your friends are playing.
@@ -40,7 +41,7 @@ export default function Footer() {
       </Reveal>
 
       <Reveal className="footer-copy" from="left" delay={480}>
-        <p>© 2026 by GameVault™</p>
+        <p>© 2026 by GameVault<TM /></p>
       </Reveal>
     </footer>
   )

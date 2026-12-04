@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DOWNLOAD_ANCHOR, INSTAGRAM_URL, asset } from '../config'
 import DiscordRequest from './DiscordRequest'
+import { TM } from './TM'
 
 const InstagramIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
@@ -30,7 +31,7 @@ export default function Header() {
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <Link to="/" className="brand reveal-fade-load">
         <img src={asset('/media/icon-round.png')} alt="" />
-        <span>GameVault</span>
+        <span>GameVault<TM /></span>
       </Link>
       <div className="header-actions reveal-fade-load">
         <a className="btn-social" {...social(INSTAGRAM_URL)} aria-label="GameVault on Instagram">

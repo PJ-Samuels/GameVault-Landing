@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { CONTACT_EMAIL, DISCORD_REQUEST_ENDPOINT } from '../config'
+import { TM } from './TM'
 
 export const DiscordIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
@@ -106,7 +107,7 @@ export default function DiscordRequest({ className = '' }: { className?: string 
             </div>
           ) : (
             <>
-              <h2 id="discord-dialog-title">Join the GameVault Discord</h2>
+              <h2 id="discord-dialog-title">Join the GameVault<TM /> Discord</h2>
               <p className="discord-lead">
                 Our community server is invite-only while we're in early access. Request a spot and
                 we'll send you an invite.

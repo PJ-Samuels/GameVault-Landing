@@ -1,4 +1,5 @@
 import PolicyPage, { type PolicySection } from '../components/PolicyPage'
+import { TM } from '../components/TM'
 
 const sections: PolicySection[] = [
   {
@@ -106,7 +107,7 @@ const sections: PolicySection[] = [
           Our website does not currently use cookies, analytics, or similar tracking technologies.
         </p>
         <p>
-          The GameVault app may store information on your device, such as keeping you signed in,
+          The GameVault<TM /> app may store information on your device, such as keeping you signed in,
           so that it works properly.
         </p>
         <p>
@@ -170,7 +171,7 @@ export default function PrivacyPolicy() {
       updated="November 2026"
       intro={
         <p>
-          At GameVault, we value your privacy and are committed to protecting your personal
+          At GameVault<TM />, we value your privacy and are committed to protecting your personal
           information. This Privacy Policy explains how we collect, use, and protect information
           when you access our website, application, and related services (collectively, the
           "Services").

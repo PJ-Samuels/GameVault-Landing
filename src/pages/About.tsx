@@ -1,6 +1,7 @@
 import Reveal from '../components/Reveal'
 import StoreButtons from '../components/StoreButtons'
 import { PROFILE_SCREENSHOT, asset } from '../config'
+import { TM } from '../components/TM'
 
 export default function About() {
   return (
@@ -17,7 +18,7 @@ export default function About() {
             of them talk to each other.
           </p>
           <p>
-            GameVault was built to connect people across all of it. It's one place to keep track of
+            GameVault<TM /> was built to connect people across all of it. It's one place to keep track of
             every game you play, whether that's a console blockbuster like GTA VI, a PC favorite
             like Overwatch, a mobile habit like Clash Royale, a daily Wordle, an indie gem like
             Silksong, or the board game you can't stop bringing to the table. And more importantly,
@@ -25,7 +26,7 @@ export default function About() {
           </p>
           <p>
             Rate what you've played, share your favorites, and see what everyone else is playing,
-            no matter where they play it. Most of all, GameVault is about your friends: see what
+            no matter where they play it. Most of all, GameVault<TM /> is about your friends: see what
             they're into and which platform they're on, so it's easy to find something to play
             together.
           </p>

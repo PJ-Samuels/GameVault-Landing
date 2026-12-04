@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { CONTACT_EMAIL } from '../config'
 import EmailMenu from './EmailMenu'
+import { TM } from './TM'
 
 export type PolicySection = {
   heading: string
@@ -50,7 +51,7 @@ export default function PolicyPage({ title, updated, intro, sections, contactPro
             <h2>Contact us</h2>
             <p>{contactPrompt}</p>
             <p>
-              <strong>GameVault</strong>
+              <strong>GameVault<TM /></strong>
               <br />
               Email: <EmailMenu>{CONTACT_EMAIL}</EmailMenu>
             </p>

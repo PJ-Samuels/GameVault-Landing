@@ -7,6 +7,7 @@ import { DEMO_PLAYBACK_RATE, DOWNLOAD_ANCHOR, asset } from '../config'
 // recording is replaced, the URL changes and browsers can't keep showing an old copy.
 import demoVideo from '../assets/app-demo.mp4'
 import demoPoster from '../assets/app-demo-poster.jpg'
+import { TM, withTM } from '../components/TM'
 
 const ROADMAP = [
   {
@@ -149,7 +150,7 @@ export default function Home() {
               part of your story.
             </p>
             <p>
-              GameVault is your personal space to collect, rate, and remember the games you've
+              GameVault<TM /> is your personal space to collect, rate, and remember the games you've
               played, while connecting with friends who love gaming just as much as you do.
             </p>
           </Reveal>
@@ -179,10 +180,10 @@ export default function Home() {
 
       <section className="roadmap">
         <Reveal className="roadmap-intro" from="left">
-          <h2>What's Next for GameVault?</h2>
+          <h2>What's Next for GameVault<TM />?</h2>
           <p>
             We're just getting started. From building your personal game collection to connecting
-            with a community of players, here's a sneak peek at what's coming to GameVault.
+            with a community of players, here's a sneak peek at what's coming to GameVault<TM />.
           </p>
         </Reveal>
         <Reveal className="roadmap-grid" from="left">
@@ -206,7 +207,7 @@ export default function Home() {
                 </h3>
               )}
               <p className="roadmap-title">{item.title}</p>
-              <p className="roadmap-body">{item.body}</p>
+              <p className="roadmap-body">{withTM(item.body)}</p>
             </div>
           ))}
         </Reveal>
@@ -216,10 +217,10 @@ export default function Home() {
         <Reveal className="learn-more-card" from="up">
           <div>
             <h2>Learn more about the app</h2>
-            <p>Why we built GameVault, and how it brings your friends and your games together.</p>
+            <p>Why we built GameVault<TM />, and how it brings your friends and your games together.</p>
           </div>
           <Link to="/about" className="btn-learn">
-            About GameVault <span aria-hidden="true">→</span>
+            <span>About GameVault<TM /></span> <span aria-hidden="true">→</span>
           </Link>
         </Reveal>
       </section>
@@ -236,7 +237,7 @@ export default function Home() {
       </section>
 
       <Reveal as="section" className="home-legal" from="fade" aria-label="Privacy and terms">
-        <p>How we handle your data and the rules for using GameVault:</p>
+        <p>How we handle your data and the rules for using GameVault<TM />:</p>
         <nav>
           <Link to="/privacy-policy">Privacy Policy</Link>
           <span aria-hidden="true">·</span>

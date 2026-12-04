@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import PolicyPage, { type PolicySection } from '../components/PolicyPage'
+import { TM } from '../components/TM'
 
 const sections: PolicySection[] = [
   {
@@ -7,7 +8,7 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          GameVault provides a platform for users to discover, organize, rate, and share games and
+          GameVault<TM /> provides a platform for users to discover, organize, rate, and share games and
           related content.
         </p>
         <p>
@@ -46,12 +47,12 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          GameVault may allow users to submit ratings, reviews, comments, and other content ("User
+          GameVault<TM /> may allow users to submit ratings, reviews, comments, and other content ("User
           Content").
         </p>
         <p>You retain ownership of the original content you create and submit.</p>
         <p>
-          By posting User Content, you grant GameVault a non-exclusive, worldwide, royalty-free
+          By posting User Content, you grant GameVault<TM /> a non-exclusive, worldwide, royalty-free
           license to host, store, reproduce, display, and distribute that content as reasonably
           necessary to operate, maintain, and improve our Services. This license ends when your
           content is deleted, except where continued use is reasonably necessary for technical,
@@ -78,8 +79,8 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          GameVault and its associated branding, design, software, and original content are owned
-          by GameVault or its respective licensors and are protected by applicable intellectual
+          GameVault<TM /> and its associated branding, design, software, and original content are owned
+          by GameVault<TM /> or its respective licensors and are protected by applicable intellectual
           property laws.
         </p>
         <p>
@@ -104,7 +105,7 @@ const sections: PolicySection[] = [
           <li>Disrupt or interfere with the functionality of our Services</li>
           <li>Impersonate another person or misrepresent your identity</li>
           <li>Use automated tools to access or collect information without authorization</li>
-          <li>Engage in activities that harm GameVault or its users</li>
+          <li>Engage in activities that harm GameVault<TM /> or its users</li>
         </ul>
         <p>
           We may take appropriate action against accounts or activities that violate these
@@ -121,7 +122,7 @@ const sections: PolicySection[] = [
           Our Services may contain information, links, or integrations provided by third parties.
         </p>
         <p>
-          GameVault does not control or guarantee the accuracy, availability, or reliability of
+          GameVault<TM /> does not control or guarantee the accuracy, availability, or reliability of
           third-party content or services.
         </p>
         <p>
@@ -139,7 +140,7 @@ const sections: PolicySection[] = [
           We strive to provide a reliable and enjoyable experience. However, we do not guarantee
           that our Services will always be available, uninterrupted, or error-free.
         </p>
-        <p>We may update, modify, or remove features as GameVault evolves.</p>
+        <p>We may update, modify, or remove features as GameVault<TM /> evolves.</p>
       </>
     ),
   },
@@ -149,7 +150,7 @@ const sections: PolicySection[] = [
       <>
         <p>Our Services are provided on an "as is" and "as available" basis.</p>
         <p>
-          To the extent permitted by applicable law, GameVault disclaims warranties of any kind,
+          To the extent permitted by applicable law, GameVault<TM /> disclaims warranties of any kind,
           whether express or implied, including warranties of merchantability, fitness for a
           particular purpose, and non-infringement.
         </p>
@@ -166,7 +167,7 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          To the extent permitted by applicable law, GameVault and its operators, affiliates, and
+          To the extent permitted by applicable law, GameVault<TM /> and its operators, affiliates, and
           service providers will not be liable for indirect, incidental, special, consequential,
           or punitive damages arising from your use of our Services.
         </p>
@@ -242,8 +243,8 @@ export default function TermsAndConditions() {
       intro={
         <>
           <p>
-            Welcome to GameVault! These Terms &amp; Conditions ("Terms") govern your access to and
-            use of the GameVault website, application, and related services (collectively, the
+            Welcome to GameVault<TM />! These Terms &amp; Conditions ("Terms") govern your access to and
+            use of the GameVault<TM /> website, application, and related services (collectively, the
             "Services").
           </p>
           <p>
