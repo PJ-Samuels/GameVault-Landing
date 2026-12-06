@@ -28,8 +28,15 @@ jobs:
       # site lives at /. To serve from pj-samuels.github.io/GameVault-Landing/
       # instead, delete public/CNAME and add  env: BASE_PATH: /GameVault-Landing/
       - run: npm run build
-      # GitHub Pages has no rewrites: serve the app for any unknown path so
-      # refreshing /privacy-policy etc. still loads the React router.
+      # GitHub Pages has no rewrites. Each real route gets its own copy of the
+      # app (Pages serves /privacy-policy from privacy-policy.html) so it returns
+      # HTTP 200: App Store Connect and Play Console check these legal URLs.
+      # Keep this list in step with the routes in src/main.tsx.
+      - run: |
+          for route in about privacy-policy terms-and-conditions; do
+            cp dist/index.html "dist/$route.html"
+          done
+      # Any other path still loads the router (its NotFound page), with a 404 status.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
