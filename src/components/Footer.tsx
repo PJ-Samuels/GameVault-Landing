@@ -29,6 +29,7 @@ export default function Footer() {
         <div className="footer-links">
           <Link to="/privacy-policy">Privacy Policy</Link>
           <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+          <Link to="/delete-account">Delete Account</Link>
         </div>
       </Reveal>
 

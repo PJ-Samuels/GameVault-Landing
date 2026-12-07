@@ -8,6 +8,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsAndConditions from './pages/TermsAndConditions'
 import Support from './pages/Support'
 import PatchNotes from './pages/PatchNotes'
+import DeleteAccount from './pages/DeleteAccount'
 import NotFound from './pages/NotFound'
 import './styles.css'
 
@@ -18,6 +19,7 @@ import './styles.css'
 //   /terms-and-conditions   Terms & Conditions
 //   /support                Support / contact
 //   /patch-notes            Patch notes / release history
+//   /delete-account         Account deletion steps (Google Play Data safety link)
 const router = createBrowserRouter([
   {
     element: <Layout />,
@@ -28,6 +30,7 @@ const router = createBrowserRouter([
       { path: 'terms-and-conditions', element: <TermsAndConditions />, handle: { title: 'Terms & Conditions' } },
       { path: 'support', element: <Support />, handle: { title: 'Support' } },
       { path: 'patch-notes', element: <PatchNotes />, handle: { title: 'Patch Notes' } },
+      { path: 'delete-account', element: <DeleteAccount />, handle: { title: 'Delete Your Account' } },
       { path: '*', element: <NotFound />, handle: { title: 'Page Not Found' } },
     ],
   },
