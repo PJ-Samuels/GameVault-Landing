@@ -4,7 +4,7 @@ import { TM } from '../components/TM'
 import EmailMenu from '../components/EmailMenu'
 import { CONTACT_EMAIL } from '../config'
 
-// Linked from the Google Play Data safety form ("Delete account URL"), so it must
+// Linked from the Google Play Data safety form ("Delete account URL" and "Delete data URL"), so it must
 // name the app/developer, show the steps first, and say what is deleted or kept.
 // Keep the "What gets deleted" list in step with gamevault-lambdas/account/deleteAccount.
 const sections: PolicySection[] = [
@@ -85,6 +85,45 @@ const sections: PolicySection[] = [
       </>
     ),
   },
+  {
+    heading: 'Delete Some of Your Data',
+    body: (
+      <>
+        <p>You can delete parts of your data in the app without deleting your account:</p>
+        <ul>
+          <li>
+            <strong>Games, ratings and reviews:</strong> open the game, or find it in your library
+            on your profile, and tap Delete. This removes the game from your library along with
+            your rating and review.
+          </li>
+          <li>
+            <strong>Likes and follows:</strong> tap the like again to unlike, or unfollow from
+            the user's profile.
+          </li>
+          <li>
+            <strong>Blocks:</strong> open Settings, then Blocked Users, to unblock someone.
+          </li>
+          <li>
+            <strong>Bio and username:</strong> open Settings to edit or clear your bio, or change
+            your username.
+          </li>
+          <li>
+            <strong>Profile picture:</strong> open Settings, then Change Profile Picture, to
+            replace it with a new one.
+          </li>
+          <li>
+            <strong>Notifications:</strong> swipe a notification to delete it.
+          </li>
+        </ul>
+        <p>
+          To delete anything else, such as comments, your profile picture or feedback you've sent
+          us, email <EmailMenu>{CONTACT_EMAIL}</EmailMenu> from the email address on your account
+          and tell us what you'd like removed. We'll delete it within 30 days, usually much
+          sooner.
+        </p>
+      </>
+    ),
+  },
 ]
 
 export default function DeleteAccount() {
@@ -94,7 +133,8 @@ export default function DeleteAccount() {
       updated="December 2026"
       intro={
         <p>
-          This page explains how to delete your GameVault<TM /> account and the data tied to it.
+          This page explains how to delete your GameVault<TM /> account and the data tied to it,
+          or just some of your data while keeping your account.
         </p>
       }
       sections={sections}
