@@ -19,6 +19,7 @@ export default function Footer() {
         <p className="footer-heading">Menu</p>
         <div className="footer-links">
           <Link to="/about">About</Link>
+          <Link to="/support">Support</Link>
         </div>
       </Reveal>
 

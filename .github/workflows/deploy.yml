@@ -33,7 +33,7 @@ jobs:
       # HTTP 200: App Store Connect and Play Console check these legal URLs.
       # Keep this list in step with the routes in src/main.tsx.
       - run: |
-          for route in about privacy-policy terms-and-conditions; do
+          for route in about privacy-policy terms-and-conditions support; do
             cp dist/index.html "dist/$route.html"
           done
       # Any other path still loads the router (its NotFound page), with a 404 status.
