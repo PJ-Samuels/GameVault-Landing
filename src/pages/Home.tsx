@@ -185,6 +185,9 @@ export default function Home() {
             We're just getting started. From building your personal game collection to connecting
             with a community of players, here's a sneak peek at what's coming to GameVault<TM />.
           </p>
+          <Link to="/patch-notes" className="roadmap-patch-link">
+            See what's already shipped in the patch notes →
+          </Link>
         </Reveal>
         <Reveal className="roadmap-grid" from="left">
           {ROADMAP.map((item) => (

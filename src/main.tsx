@@ -7,6 +7,7 @@ import About from './pages/About'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsAndConditions from './pages/TermsAndConditions'
 import Support from './pages/Support'
+import PatchNotes from './pages/PatchNotes'
 import NotFound from './pages/NotFound'
 import './styles.css'
 
@@ -16,6 +17,7 @@ import './styles.css'
 //   /privacy-policy         Privacy Policy
 //   /terms-and-conditions   Terms & Conditions
 //   /support                Support / contact
+//   /patch-notes            Patch notes / release history
 const router = createBrowserRouter([
   {
     element: <Layout />,
@@ -25,6 +27,7 @@ const router = createBrowserRouter([
       { path: 'privacy-policy', element: <PrivacyPolicy />, handle: { title: 'Privacy Policy' } },
       { path: 'terms-and-conditions', element: <TermsAndConditions />, handle: { title: 'Terms & Conditions' } },
       { path: 'support', element: <Support />, handle: { title: 'Support' } },
+      { path: 'patch-notes', element: <PatchNotes />, handle: { title: 'Patch Notes' } },
       { path: '*', element: <NotFound />, handle: { title: 'Page Not Found' } },
     ],
   },

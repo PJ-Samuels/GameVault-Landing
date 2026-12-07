@@ -1057,6 +1057,35 @@ button.btn-social {
   color: #fff;
 }
 
+/* ---------- Patch notes (reuses the policy layout) ---------- */
+.patch-notes .policy-toc li a::before {
+  content: none;
+}
+.patch-notes .policy-section .policy-updated {
+  margin-bottom: 12px;
+}
+.patch-notes .policy-num {
+  min-width: auto;
+}
+.patch-group h3 {
+  margin: 22px 0 8px;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #d6ccff;
+}
+.roadmap-patch-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #b9a9ff;
+  text-underline-offset: 3px;
+}
+.roadmap-patch-link:hover {
+  color: #d6ccff;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   position: relative;
