@@ -1241,6 +1241,16 @@ button.btn-social {
 
 /* ---------- Mobile (below Wix Studio's 750px breakpoint) ---------- */
 @media (max-width: 750px) {
+  /* The footer's Social column sits at the left edge on phones, so the
+     "Email us" menu opens to the right of the link instead of the left,
+     and never gets wider than the screen. */
+  .email-menu-above-end {
+    right: auto;
+    left: 0;
+  }
+  .email-menu-pop {
+    max-width: calc(100vw - 32px);
+  }
   .site-header {
     height: 120px;
   }
