@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { DOWNLOAD_ANCHOR, INSTAGRAM_URL, asset } from '../config'
 import DiscordRequest from './DiscordRequest'
 import { TM } from './TM'
@@ -15,6 +15,14 @@ const InstagramIcon = () => (
 /** Opens in a new tab; with no URL yet it renders as an inert placeholder. */
 const social = (url: string) =>
   url ? { href: url, target: '_blank', rel: 'noreferrer' } : { 'aria-disabled': true }
+
+// Page tabs in the header, for switching pages from anywhere on the site
+const TABS = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/about', label: 'About' },
+  { to: '/patch-notes', label: 'Patch Notes' },
+  { to: '/support', label: 'Support' },
+]
 
 export default function Header() {
   // Once the page scrolls, the header gets a dark backdrop so it never sits
@@ -33,6 +41,13 @@ export default function Header() {
         <img src={asset('/media/icon-round.png')} alt="" />
         <span>GameVault<TM /></span>
       </Link>
+      <nav className="header-tabs reveal-fade-load" aria-label="Pages">
+        {TABS.map(({ to, label, end }) => (
+          <NavLink key={to} to={to} end={end} className={({ isActive }) => `header-tab ${isActive ? 'is-active' : ''}`}>
+            {label}
+          </NavLink>
+        ))}
+      </nav>
       <div className="header-actions reveal-fade-load">
         <a className="btn-social" {...social(INSTAGRAM_URL)} aria-label="GameVault on Instagram">
           <InstagramIcon />

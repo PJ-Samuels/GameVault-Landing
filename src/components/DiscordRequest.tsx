@@ -20,7 +20,14 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
  * Formspree) when one is set. Without one, submitting opens the visitor's email
  * app with the request filled in, addressed to CONTACT_EMAIL.
  */
-export default function DiscordRequest({ className = '' }: { className?: string }) {
+export default function DiscordRequest({
+  className = '',
+  variant = 'icon',
+}: {
+  className?: string
+  /** 'icon': round icon button (header). 'link': plain "Discord" text link (footer). */
+  variant?: 'icon' | 'link'
+}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [status, setStatus] = useState<Status>('idle')
 
@@ -68,15 +75,21 @@ export default function DiscordRequest({ className = '' }: { className?: string 
 
   return (
     <>
-      <button
-        type="button"
-        className={`btn-social ${className}`}
-        onClick={open}
-        aria-haspopup="dialog"
-        aria-label="Request to join the GameVault Discord"
-      >
-        <DiscordIcon />
-      </button>
+      {variant === 'link' ? (
+        <button type="button" className={`footer-link-btn ${className}`} onClick={open} aria-haspopup="dialog">
+          Discord
+        </button>
+      ) : (
+        <button
+          type="button"
+          className={`btn-social ${className}`}
+          onClick={open}
+          aria-haspopup="dialog"
+          aria-label="Request to join the GameVault Discord"
+        >
+          <DiscordIcon />
+        </button>
+      )}
 
       <dialog
         ref={dialog}

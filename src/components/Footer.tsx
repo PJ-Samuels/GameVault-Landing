@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import { INSTAGRAM_URL } from '../config'
 import EmailMenu from './EmailMenu'
+import DiscordRequest from './DiscordRequest'
 import { TM } from './TM'
 
 export default function Footer() {
@@ -39,6 +40,7 @@ export default function Footer() {
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
             Instagram
           </a>
+          <DiscordRequest variant="link" />
           <EmailMenu placement="above-end">Email us</EmailMenu>
         </div>
       </Reveal>
