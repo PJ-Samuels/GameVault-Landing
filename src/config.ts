@@ -14,6 +14,11 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/gamevault.app'
 // empty, submitting opens the visitor's email app addressed to CONTACT_EMAIL.
 export const DISCORD_REQUEST_ENDPOINT = ''
 
+// Where Contact page messages go. Set this to a form service endpoint (e.g. a
+// free Formspree form) to receive messages by email without the visitor leaving
+// the site. While it is empty, sending opens the visitor's email app instead.
+export const CONTACT_FORM_ENDPOINT = ''
+
 // Official contact address, used on the policy pages and in the footer.
 export const CONTACT_EMAIL = 'gamevaultapp.info@gmail.com'
 

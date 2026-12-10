@@ -22,6 +22,7 @@ const TABS = [
   { to: '/about', label: 'About' },
   { to: '/patch-notes', label: 'Patch Notes' },
   { to: '/support', label: 'Support' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export default function Header() {

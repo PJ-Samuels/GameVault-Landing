@@ -23,8 +23,11 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 export default function DiscordRequest({
   className = '',
   variant = 'icon',
+  label = 'Discord',
 }: {
   className?: string
+  /** Text for the 'link' variant. */
+  label?: string
   /** 'icon': round icon button (header). 'link': plain "Discord" text link (footer). */
   variant?: 'icon' | 'link'
 }) {
@@ -77,7 +80,7 @@ export default function DiscordRequest({
     <>
       {variant === 'link' ? (
         <button type="button" className={`footer-link-btn ${className}`} onClick={open} aria-haspopup="dialog">
-          Discord
+          {label}
         </button>
       ) : (
         <button

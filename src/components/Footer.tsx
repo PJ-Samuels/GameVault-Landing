@@ -22,6 +22,7 @@ export default function Footer() {
           <Link to="/about">About</Link>
           <Link to="/support">Support</Link>
           <Link to="/patch-notes">Patch Notes</Link>
+          <Link to="/contact">Contact Us</Link>
         </div>
       </Reveal>
 
