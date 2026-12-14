@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { CONTACT_EMAIL, DISCORD_REQUEST_ENDPOINT } from '../config'
+import { CONTACT_EMAIL, FORM_ENDPOINT } from '../config'
+import { sendForm } from '../sendForm'
 import { TM } from './TM'
 
 export const DiscordIcon = () => (
@@ -16,8 +17,8 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 /**
  * Discord icon button that opens a "request to join" popup.
  *
- * The request is sent to DISCORD_REQUEST_ENDPOINT (a form service such as
- * Formspree) when one is set. Without one, submitting opens the visitor's email
+ * The request is sent to FORM_ENDPOINT (our Google Apps Script, which emails it
+ * to us) when it is set. Without one, submitting opens the visitor's email
  * app with the request filled in, addressed to CONTACT_EMAIL.
  */
 export default function DiscordRequest({
@@ -45,7 +46,7 @@ export default function DiscordRequest({
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
 
-    if (!DISCORD_REQUEST_ENDPOINT) {
+    if (!FORM_ENDPOINT) {
       const body = [
         `Discord username: ${data.discord}`,
         `Email: ${data.email}`,
@@ -63,12 +64,7 @@ export default function DiscordRequest({
 
     setStatus('sending')
     try {
-      const res = await fetch(DISCORD_REQUEST_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: 'Discord join request', ...data }),
-      })
-      if (!res.ok) throw new Error(String(res.status))
+      await sendForm('discord', data)
       form.reset()
       setStatus('sent')
     } catch {
@@ -113,7 +109,7 @@ export default function DiscordRequest({
             <div className="discord-done">
               <h2 id="discord-dialog-title">Request received!</h2>
               <p>
-                {DISCORD_REQUEST_ENDPOINT
+                {FORM_ENDPOINT
                   ? "Thanks for your interest. We'll send your invite to the email you gave us."
                   : 'Your email app should open with your request filled in. Hit send and we’ll get you an invite.'}
               </p>
@@ -129,6 +125,8 @@ export default function DiscordRequest({
                 we'll send you an invite.
               </p>
               <form className="discord-form" onSubmit={submit}>
+                {/* Spam trap: hidden from people, filled in by bots. The Apps Script drops anything with it set. */}
+                <input className="form-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <label>
                   <span>Discord username</span>
                   <input name="discord" required autoComplete="off" placeholder="e.g. vaultplayer" />

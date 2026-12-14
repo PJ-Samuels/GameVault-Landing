@@ -2063,3 +2063,13 @@ button.btn-social {
     linear-gradient(90deg, transparent 55%, rgba(var(--edge-purple), 0.45) 100%),
     linear-gradient(180deg, #3a4895 0%, var(--navy) 100%);
 }
+
+/* Hidden spam-trap field in the Contact and Discord forms. */
+.form-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

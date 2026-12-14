@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { CONTACT_EMAIL, CONTACT_FORM_ENDPOINT, INSTAGRAM_URL } from '../config'
+import { CONTACT_EMAIL, FORM_ENDPOINT, INSTAGRAM_URL } from '../config'
+import { sendForm } from '../sendForm'
 import DiscordRequest, { DiscordIcon } from '../components/DiscordRequest'
 import EmailMenu from '../components/EmailMenu'
 import Reveal from '../components/Reveal'
@@ -33,8 +34,8 @@ const HelpIcon = () => (
 /**
  * Contact page: a message form plus the other ways to reach the team.
  *
- * Messages go to CONTACT_FORM_ENDPOINT (a form service such as Formspree) when
- * one is set. Without one, sending opens the visitor's email app with the
+ * Messages go to FORM_ENDPOINT (our Google Apps Script, which emails them to us)
+ * when it is set. Without one, sending opens the visitor's email app with the
  * message filled in, addressed to CONTACT_EMAIL.
  */
 export default function Contact() {
@@ -45,7 +46,7 @@ export default function Contact() {
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
 
-    if (!CONTACT_FORM_ENDPOINT) {
+    if (!FORM_ENDPOINT) {
       const body = `${data.message}\n\n${data.name}\n${data.email}`
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
         `${data.topic}: GameVault website`,
@@ -56,12 +57,7 @@ export default function Contact() {
 
     setStatus('sending')
     try {
-      const res = await fetch(CONTACT_FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: `${data.topic}: GameVault website`, ...data }),
-      })
-      if (!res.ok) throw new Error(String(res.status))
+      await sendForm('contact', data)
       form.reset()
       setStatus('sent')
     } catch {
@@ -83,7 +79,7 @@ export default function Contact() {
             <div className="contact-done" role="status">
               <h2>Thanks for reaching out!</h2>
               <p>
-                {CONTACT_FORM_ENDPOINT
+                {FORM_ENDPOINT
                   ? "We got your message and we'll reply to the email you gave us."
                   : 'Your email app should open with your message filled in. Hit send and we’ll get back to you.'}
               </p>
@@ -93,6 +89,8 @@ export default function Contact() {
             </div>
           ) : (
             <form className="discord-form contact-form" onSubmit={submit}>
+              {/* Spam trap: hidden from people, filled in by bots. The Apps Script drops anything with it set. */}
+              <input className="form-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <div className="contact-row">
                 <label>
                   <span>Name</span>
