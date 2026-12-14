@@ -12,7 +12,7 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/gamevault.app'
 // and the "Request to join the Discord" popup send to it, and it emails each one
 // to CONTACT_EMAIL. While it is empty, sending opens the visitor's email app instead.
 export const FORM_ENDPOINT =
-  'https://script.google.com/macros/s/AKfycbwLAycCsE4uSVZliIq6Ht346clEBp6VzQFDimDtrOJLI8aPz7cVDeAcem7Z6VzJRrmG/exec'
+  'https://script.google.com/macros/s/AKfycby1IDE6neV-s9GQ_0pwC50HXcTjnd5X1Zjo-2fLxGWqgq3Ef7ETU16bTpuxGbwdqg4M/exec'
 
 // Official contact address, used on the policy pages and in the footer.
 export const CONTACT_EMAIL = 'gamevaultapp.info@gmail.com'
