@@ -17,7 +17,11 @@ const TO_EMAIL = 'gamevaultapp.info@gmail.com';
 // the sheet's URL, between /d/ and /edit). Leave empty to skip logging.
 const SHEET_ID = '';
 
-function doPost(e) {
+// Bump this whenever you change the script. Opening the Web app URL shows it,
+// so you can tell whether the live deployment has your latest code.
+const VERSION = '2: formatted emails';
+
+function doPost(e, skipLimit) {
   try {
     const raw = JSON.parse((e && e.postData && e.postData.contents) || '{}');
 
@@ -33,7 +37,7 @@ function doPost(e) {
     if (!isEmail_(data.email)) return reply_({ ok: false, error: 'Please enter a valid email.' });
 
     // Stop one address from flooding the inbox (and using up the daily email quota).
-    if (tooMany_(data.email)) {
+    if (!skipLimit && tooMany_(data.email)) {
       return reply_({ ok: false, error: 'Too many messages. Please try again later, or email us directly.' });
     }
     if (MailApp.getRemainingDailyQuota() < 1) {
@@ -101,11 +105,12 @@ function doPost(e) {
 
 // Opening the Web app URL in a browser shows this, so you can check it is live.
 function doGet() {
-  return reply_({ ok: true, message: 'GameVault form endpoint is running.' });
+  return reply_({ ok: true, message: 'GameVault form endpoint is running.', version: VERSION });
 }
 
-// Run this once from the editor (select it, press Run) to approve sending email
-// and to get a test message in your inbox.
+// Run this from the editor (select it, press Run) to approve sending email and to
+// get a test message in your inbox. It skips the hourly limit, so you can run it
+// as often as you like.
 function testEmail() {
   const result = doPost({
     postData: {
@@ -113,11 +118,12 @@ function testEmail() {
         type: 'contact',
         name: 'Test Visitor',
         email: TO_EMAIL,
-        topic: 'General question',
-        message: 'This is a test from the Apps Script editor.',
+        // A new time every run, so Gmail shows each test as its own email.
+        topic: 'Test ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'h:mm:ss a'),
+        message: 'This is a test from the Apps Script editor.\nScript version: ' + VERSION,
       }),
     },
-  });
+  }, true);
   console.log(result.getContent());
 }
 
