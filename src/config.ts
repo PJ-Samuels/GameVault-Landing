@@ -1,6 +1,6 @@
 // Store links. Leave empty until the listings are live: the buttons then just
 // point at the download section on the home page.
-export const APP_STORE_URL = ''
+export const APP_STORE_URL = 'https://apps.apple.com/app/gamevault-rank-your-games/id6831722624'
 export const GOOGLE_PLAY_URL = ''
 
 // Every "get the app" call to action scrolls to the download section.
