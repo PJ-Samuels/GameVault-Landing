@@ -5,7 +5,8 @@ import StoreButtons from '../components/StoreButtons'
 import { DEMO_PLAYBACK_RATE, DOWNLOAD_ANCHOR, asset } from '../config'
 // Imported (not in public/) so the built filename includes a content hash: when the
 // recording is replaced, the URL changes and browsers can't keep showing an old copy.
-import demoVideo from '../assets/app-demo.mp4'
+// Pre-rendered forward-then-reverse ("ping-pong"), so when it loops it rewinds instead of jumping.
+import demoVideo from '../assets/app-demo-pingpong.mp4'
 import demoPoster from '../assets/app-demo-poster.jpg'
 import { TM, withTM } from '../components/TM'
 
