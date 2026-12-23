@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gamevaultapp.gamevaultapp",
+      "sha256_cert_fingerprints": [
+        "80:18:3E:15:93:1F:59:A2:0C:39:B3:E4:C3:4F:AD:E2:FC:7B:E5:98:DE:A2:FC:9A:7F:C4:23:3A:57:57:B1:29"
+      ]
+    }
+  }
+]

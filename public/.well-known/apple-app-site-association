@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "BLY7Q5GJ5G.com.gamevaultapp.gamevaultapp",
+          "BLY7Q5GJ5G.com.ranker.ranker"
+        ],
+        "components": [
+          {
+            "/": "/user",
+            "?": { "name": "?*" },
+            "comment": "Profile links shared from the app"
+          }
+        ]
+      }
+    ]
+  }
+}
