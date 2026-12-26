@@ -11,6 +11,11 @@
             "/": "/user",
             "?": { "name": "?*" },
             "comment": "Profile links shared from the app"
+          },
+          {
+            "/": "/game",
+            "?": { "id": "?*" },
+            "comment": "Game links shared from the app"
           }
         ]
       }
